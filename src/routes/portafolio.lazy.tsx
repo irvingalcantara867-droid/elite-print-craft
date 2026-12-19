@@ -21,6 +21,8 @@ const portfolio = [
   {
     img: img1,
     title: "Esfera Navideña de Madera",
+    whatsappMessage:
+      "Hola, me interesa el corte láser en MDF. ¿Me podrían dar una cotización?",
     category: "Corte",
     techniques: ["Corte Láser", "Madera MDF", "Personalizado"],
     description:
@@ -29,6 +31,8 @@ const portfolio = [
   {
     img: img2,
     title: "Exhibidor de Acrílico para Cosméticos",
+    whatsappMessage:
+      "Hola, me interesa el trabajo en acrílico cristal con impresión UV. ¿Me podrían dar una cotización?",
     category: "Diseño",
     techniques: ["Acrílico Cristal", "Termoformado", "Impresión UV"],
     description:
@@ -37,6 +41,8 @@ const portfolio = [
   {
     img: img3,
     title: "Silueta Artística de Madera",
+    whatsappMessage:
+      "Hola, me interesa el corte láser en madera. ¿Me podrían dar una cotización?",
     category: "Corte",
     techniques: ["Corte Láser", "Madera Chapa", "Arte Lineal"],
     description:
@@ -45,6 +51,8 @@ const portfolio = [
   {
     img: img4,
     title: "Standees de Acrílico Coleccionables",
+    whatsappMessage:
+      "Hola, me interesa la impresión UV con corte láser en acrílico. ¿Me podrían dar una cotización?",
     category: "Diseño",
     techniques: ["Acrílico Cristal", "Impresión UV", "Troquelado Láser"],
     description:
@@ -53,6 +61,8 @@ const portfolio = [
   {
     img: img5,
     title: "Etiquetas Autoadheribles Premium",
+    whatsappMessage:
+      "Hola, me interesa la impresión de etiquetas autoadheribles. ¿Me podrían dar una cotización?",
     category: "Diseño",
     techniques: ["Impresión HD", "Vinilo Autoadhesivo", "Resistente al Agua"],
     description:
@@ -61,6 +71,8 @@ const portfolio = [
   {
     img: img6,
     title: "Exhibidor POP para Punto de Venta",
+    whatsappMessage:
+      "Hola, me interesa la impresión UV sobre acrílico rígido. ¿Me podrían dar una cotización?",
     category: "Señalización",
     techniques: ["Estructura POP", "Paneles de Acrílico", "Impresión UV Rígida"],
     description:
@@ -69,6 +81,8 @@ const portfolio = [
   {
     img: img7,
     title: "Exhibidores de Piso Pink Up",
+    whatsappMessage:
+      "Hola, me interesa el corte con router CNC en MDF. ¿Me podrían dar una cotización?",
     category: "Señalización",
     techniques: ["MDF Pintado", "Corte Router CNC", "Gráficos Impresos"],
     description:
@@ -77,6 +91,8 @@ const portfolio = [
   {
     img: img8,
     title: "Exhibidor de Mesa Waggy's",
+    whatsappMessage:
+      "Hola, me interesa el corte con router CNC con impresión UV. ¿Me podrían dar una cotización?",
     category: "Señalización",
     techniques: ["Router CNC", "MDF Pintado", "Impresión UV"],
     description:
@@ -85,6 +101,8 @@ const portfolio = [
   {
     img: img9,
     title: "Exhibidor Lucky Gummys",
+    whatsappMessage:
+      "Hola, me interesa el corte láser en acrílico con impresión UV. ¿Me podrían dar una cotización?",
     category: "Grabado",
     techniques: ["Acrílico Cristal", "Corte Láser", "Impresión UV Trasera"],
     description:
@@ -145,14 +163,30 @@ function Portafolio() {
                 key={p.title}
                 className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-border bg-card/60 transition-all duration-300 hover:border-gold/30 hover:shadow-[var(--shadow-elegant)] hover:-translate-y-1"
               >
-                <div className="relative aspect-[4/5] overflow-hidden bg-muted">
+                <div className="portfolio-stage relative aspect-[4/5] overflow-hidden">
+                  {/* Ambient backdrop: the photo itself, blurred (desktop only) */}
                   <img
                     src={p.img}
-                    alt={p.title}
+                    alt=""
+                    aria-hidden="true"
                     loading="lazy"
                     decoding="async"
-                    className="h-full w-full object-cover transition-transform duration-[1.2s] group-hover:scale-105"
+                    className="portfolio-backdrop absolute inset-0 h-full w-full object-cover"
                   />
+                  <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(5,6,20,0.8)_100%)]" />
+
+                  {/* Framed photo, always shown whole */}
+                  <div className="absolute inset-0 flex items-center justify-center px-6 pt-14 pb-8">
+                    <img
+                      src={p.img}
+                      alt={p.title}
+                      loading="lazy"
+                      decoding="async"
+                      className="portfolio-photo max-h-full max-w-full rounded-xl object-contain ring-1 ring-white/10 shadow-[0_25px_60px_-10px_rgba(0,0,0,0.9)] transition-transform duration-[1.2s] group-hover:scale-105"
+                    />
+                  </div>
+
+                  <span className="pointer-events-none absolute left-4 top-4 z-10 h-5 w-5 border-l border-t border-gold/50" />
                   <div className="absolute top-4 right-4 z-10">
                     <span className="rounded-full bg-black/95 backdrop-blur-md border border-white/20 px-3 py-1 text-[10px] uppercase tracking-widest text-gold font-semibold">
                       {p.category}
@@ -182,7 +216,7 @@ function Portafolio() {
                       ))}
                     </div>
                     <a
-                      href="https://wa.me/525548070501"
+                      href={`https://wa.me/525548070501?text=${encodeURIComponent(p.whatsappMessage)}`}
                       target="_blank"
                       rel="noreferrer"
                       className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-gradient-gold text-primary-foreground shadow-[var(--shadow-gold)] transition-all duration-300 hover:scale-105"
